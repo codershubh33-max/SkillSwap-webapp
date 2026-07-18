@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkillSwap</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Animated Background Orbs for Glassmorphism -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="dash-nav glass-panel">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-arrows-rotate"></i> SkillSwap
+            </a>
+            
+            <div class="nav-actions">
+                <button class="icon-btn" title="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="icon-btn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" title="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <div class="user-profile-menu">
+                    <img src="https://ui-avatars.com/api/?name=You&background=4f46e5&color=fff" alt="User Avatar" class="avatar">
+                </div>
+                <a href="login.html" class="btn-logout" title="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-container">
+        
+        <!-- Hero Welcome Section -->
+        <section class="welcome-hero glass-panel">
+            <div class="welcome-text">
+                <h1>Welcome Back 👋</h1>
+                <p>Ready to exchange skills and grow your network today?</p>
+            </div>
+            <div class="profile-completion">
+                <div class="completion-header">
+                    <span>Profile Completion</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+            <div class="stat-card glass-panel">
+                <div class="stat-icon bg-blue"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="stat-info">
+                    <h3>Skills Learned</h3>
+                    <p class="stat-number">12</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon bg-green"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="stat-info">
+                    <h3>Skills Teaching</h3>
+                    <p class="stat-number">4</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon bg-purple"><i class="fa-solid fa-user-group"></i></div>
+                <div class="stat-info">
+                    <h3>Connections</h3>
+                    <p class="stat-number">28</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel">
+                <div class="stat-icon bg-orange"><i class="fa-solid fa-star"></i></div>
+                <div class="stat-info">
+                    <h3>Exchanges</h3>
+                    <p class="stat-number">15</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section class="search-section glass-panel">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search students or skills (e.g., Java, UI Design)..." class="dash-search-input">
+            </div>
+            <div class="filter-wrapper">
+                <i class="fa-solid fa-filter filter-icon"></i>
+                <select class="dash-filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="programming">Programming</option>
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="ai">AI & Data</option>
+                    <option value="languages">Languages</option>
+                    <option value="business">Business</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Dashboard Layout Grid (Main Content + Sidebar) -->
+        <div class="dash-layout-grid">
+            
+            <!-- Left Column (Main Content) -->
+            <div class="dash-main-col">
+                
+                <!-- Recommended Students -->
+                <div class="section-header">
+                    <h2>Recommended Students</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="recommended-grid">
+                    <!-- Student 1 -->
+                    <div class="student-card glass-panel">
+                        <img src="https://ui-avatars.com/api/?name=Rahul+S&background=random" alt="Rahul" class="student-avatar">
+                        <h4 class="student-name">Rahul S.</h4>
+                        <p class="student-college">Pune Institute of Technology</p>
+                        <div class="skills-tags">
+                            <span class="tag teach-tag" title="Teaches">🎓 Java, Spring Boot</span>
+                            <span class="tag learn-tag" title="Wants to learn">📚 HTML, CSS</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                            <button class="btn-connect">Connect</button>
+                        </div>
+                    </div>
+
+                    <!-- Student 2 -->
+                    <div class="student-card glass-panel">
+                        <img src="https://ui-avatars.com/api/?name=Neha+P&background=random" alt="Neha" class="student-avatar">
+                        <h4 class="student-name">Neha P.</h4>
+                        <p class="student-college">Modern College</p>
+                        <div class="skills-tags">
+                            <span class="tag teach-tag">🎓 JavaScript, React</span>
+                            <span class="tag learn-tag">📚 SQL, Algorithms</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                            <button class="btn-connect">Connect</button>
+                        </div>
+                    </div>
+
+                    <!-- Student 3 -->
+                    <div class="student-card glass-panel">
+                        <img src="https://ui-avatars.com/api/?name=Amit+K&background=random" alt="Amit" class="student-avatar">
+                        <h4 class="student-name">Amit K.</h4>
+                        <p class="student-college">State University</p>
+                        <div class="skills-tags">
+                            <span class="tag teach-tag">🎓 UI/UX, Figma</span>
+                            <span class="tag learn-tag">📚 Frontend Dev</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                            <button class="btn-connect">Connect</button>
+                        </div>
+                    </div>
+
+                    <!-- Student 4 -->
+                    <div class="student-card glass-panel">
+                        <img src="https://ui-avatars.com/api/?name=Priya+M&background=random" alt="Priya" class="student-avatar">
+                        <h4 class="student-name">Priya M.</h4>
+                        <p class="student-college">Tech Academy</p>
+                        <div class="skills-tags">
+                            <span class="tag teach-tag">🎓 Python, Data Science</span>
+                            <span class="tag learn-tag">📚 Web Animation</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+                            <button class="btn-connect">Connect</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Learning Sessions -->
+                <div class="section-header mt-4">
+                    <h2>Upcoming Learning Sessions</h2>
+                </div>
+                <div class="sessions-list">
+                    <!-- Session 1 -->
+                    <div class="session-card glass-panel">
+                        <div class="session-date-badge">
+                            <span class="month">AUG</span>
+                            <span class="day">12</span>
+                        </div>
+                        <div class="session-details">
+                            <h4>Object-Oriented Programming in Java</h4>
+                            <p><i class="fa-regular fa-clock"></i> 10:00 AM - 11:30 AM | <i class="fa-solid fa-chalkboard-user"></i> with Rahul S.</p>
+                        </div>
+                        <button class="btn-join">Join Session</button>
+                    </div>
+
+                    <!-- Session 2 -->
+                    <div class="session-card glass-panel">
+                        <div class="session-date-badge bg-pink">
+                            <span class="month">AUG</span>
+                            <span class="day">15</span>
+                        </div>
+                        <div class="session-details">
+                            <h4>Mastering CSS Grid & Flexbox</h4>
+                            <p><i class="fa-regular fa-clock"></i> 4:00 PM - 5:00 PM | <i class="fa-solid fa-chalkboard-user"></i> with You</p>
+                        </div>
+                        <button class="btn-join">Start Session</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (Sidebar) -->
+            <div class="dash-sidebar-col">
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions-grid">
+                    <a href="profile-setup.html" class="quick-action-card bg-gradient-blue">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Skill</span>
+                    </a>
+                    <a href="#" class="quick-action-card bg-gradient-purple">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Find Partner</span>
+                    </a>
+                    <a href="#" class="quick-action-card bg-gradient-orange">
+                        <i class="fa-regular fa-calendar-plus"></i>
+                        <span>Schedule</span>
+                    </a>
+                    <a href="profile-setup.html" class="quick-action-card bg-gradient-pink">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <span>Edit Profile</span>
+                    </a>
+                </div>
+
+                <!-- Skill Exchange Requests -->
+                <div class="sidebar-widget glass-panel">
+                    <h3>Pending Requests</h3>
+                    <div class="request-item">
+                        <div class="request-info">
+                            <img src="https://ui-avatars.com/api/?name=Vikram&background=random" alt="User">
+                            <div>
+                                <strong>Vikram</strong> wants to learn <em>JavaScript</em>
+                                <span class="time-ago">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn-icon btn-accept" title="Accept"><i class="fa-solid fa-check"></i></button>
+                            <button class="btn-icon btn-decline" title="Decline"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-info">
+                            <img src="https://ui-avatars.com/api/?name=Sanya&background=random" alt="User">
+                            <div>
+                                <strong>Sanya</strong> accepted your request for <em>Java Basics</em>
+                                <span class="time-ago">1 day ago</span>
+                            </div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn-small">Message</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="sidebar-widget glass-panel">
+                    <h3>Recent Activity</h3>
+                    <ul class="activity-timeline">
+                        <li>
+                            <div class="timeline-icon"><i class="fa-solid fa-check"></i></div>
+                            <div class="timeline-content">
+                                <p><strong>Session Completed</strong></p>
+                                <span>HTML/CSS Basics with Amit (2 hrs)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timeline-icon bg-blue"><i class="fa-solid fa-user-plus"></i></div>
+                            <div class="timeline-content">
+                                <p><strong>Connection Accepted</strong></p>
+                                <span>Neha P. is now in your network</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timeline-icon bg-purple"><i class="fa-solid fa-award"></i></div>
+                            <div class="timeline-content">
+                                <p><strong>New Skill Added</strong></p>
+                                <span>You added "Responsive Design"</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timeline-icon bg-orange"><i class="fa-solid fa-user-pen"></i></div>
+                            <div class="timeline-content">
+                                <p><strong>Profile Updated</strong></p>
+                                <span>Successfully reached 85% completion</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Dashboard Footer -->
+    <footer class="dash-footer glass-panel">
+        <div class="footer-content">
+            <p>SkillSwap &copy; 2026. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Quick Links</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

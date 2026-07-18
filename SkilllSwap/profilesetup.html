@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile - SkillSwap</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global CSS (For variables and base styles) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Page Specific CSS -->
+    <style>
+        /* Base Page Setup */
+        body.profile-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-color: var(--bg-color, #f3f4f6);
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Background Animated Orbs */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-color, #4f46e5);
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: #ec4899;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* Container & Glassmorphism Card */
+        .profile-container {
+            width: 100%;
+            max-width: 800px; /* Wider for the grid layout */
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main, #111827);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+        }
+
+        body.dark-mode .brand-logo {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .brand-logo i {
+            color: var(--primary-color, #4f46e5);
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .profile-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main, #111827);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-subtitle {
+            color: var(--text-muted, #6b7280);
+            font-size: 1rem;
+        }
+
+        /* Photo Upload Section */
+        .photo-upload-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .photo-preview {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(79, 70, 229, 0.1);
+            border: 2px dashed var(--primary-color, #4f46e5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: var(--primary-color, #4f46e5);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-upload-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn-upload {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border-color, rgba(229, 231, 235, 0.8));
+            color: var(--text-main, #111827);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .btn-upload {
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+
+        .btn-upload:hover {
+            background: var(--primary-color, #4f46e5);
+            color: white;
+            border-color: var(--primary-color, #4f46e5);
+        }
+
+        .upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted, #6b7280);
+        }
+
+        /* Form Layout & Grid */
+        .form-divider {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--primary-color, #4f46e5);
+            margin: 2rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main, #111827);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Inputs */
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color, rgba(229, 231, 235, 0.8));
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--text-main, #111827);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        body.dark-mode .form-input {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: rgba(51, 65, 85, 0.8);
+            color: white;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color, #4f46e5);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+
+        body.dark-mode .form-input:focus {
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* Icon Inputs */
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-muted, #6b7280);
+            transition: color 0.3s ease;
+        }
+
+        .input-wrapper .has-icon {
+            padding-left: 2.75rem;
+        }
+
+        .input-wrapper:focus-within .input-icon {
+            color: var(--primary-color, #4f46e5);
+        }
+
+        select.form-input {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 120px;
+            padding: 1rem;
+        }
+
+        /* Submit Action */
+        .form-actions {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .profile-submit-btn {
+            background-color: var(--primary-color, #4f46e5);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            transition: all 0.3s ease;
+            width: auto;
+            padding: 1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .profile-submit-btn:hover {
+            background-color: var(--primary-hover, #4338ca);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .profile-card {
+                padding: 2rem 1.5rem;
+            }
+            .form-actions {
+                justify-content: center;
+            }
+            .profile-submit-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="profile-body">
+
+    <!-- Modern Animated Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="profile-container">
+        
+        <!-- Brand Logo -->
+        <div class="profile-header">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-arrows-rotate"></i> SkillSwap
+            </a>
+        </div>
+
+        <!-- Glassmorphism Profile Setup Card -->
+        <div class="profile-card">
+            <div class="card-heading">
+                <h1 class="profile-title">Complete Your Profile</h1>
+                <p class="profile-subtitle">Help us personalize your SkillSwap experience.</p>
+            </div>
+
+            <form id="profileSetupForm" class="profile-form">
+                
+                <!-- 3. Upload Profile Photo -->
+                <div class="photo-upload-section">
+                    <div class="photo-preview" id="photoPreview">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="photo-upload-controls">
+                        <label for="profilePhoto" class="btn-upload">
+                            <i class="fa-solid fa-camera"></i> Upload Photo
+                        </label>
+                        <input type="file" id="profilePhoto" accept="image/*" hidden>
+                        <span class="upload-hint">JPG, GIF or PNG. Max size 2MB.</span>
+                    </div>
+                </div>
+
+                <div class="form-divider">Basic Information</div>
+
+                <!-- 4. Basic Information (CSS Grid) -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-id-card input-icon"></i>
+                            <input type="text" id="fullName" class="form-input has-icon" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="collegeName">College Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building-columns input-icon"></i>
+                            <input type="text" id="collegeName" class="form-input has-icon" placeholder="University Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="department">Department</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-laptop-code input-icon"></i>
+                            <input type="text" id="department" class="form-input has-icon" placeholder="Computer Science" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="currentYear">Current Year</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap input-icon"></i>
+                            <select id="currentYear" class="form-input has-icon" required>
+                                <option value="" disabled selected>Select your year</option>
+                                <option value="1">First Year</option>
+                                <option value="2">Second Year</option>
+                                <option value="3">Third Year</option>
+                                <option value="4">Fourth Year</option>
+                                <option value="graduated">Graduated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="city">City</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot input-icon"></i>
+                            <input type="text" id="city" class="form-input has-icon" placeholder="e.g., Pune" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phoneNumber">Phone Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="phoneNumber" class="form-input has-icon" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-divider">Skill Exchange</div>
+
+                <!-- 5. Skills Section -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="skillsTeach">Skills I Can Teach</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-chalkboard-user input-icon"></i>
+                            <input type="text" id="skillsTeach" class="form-input has-icon" placeholder="Example: Java, HTML, Photoshop" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="skillsLearn">Skills I Want to Learn</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-book-open input-icon"></i>
+                            <input type="text" id="skillsLearn" class="form-input has-icon" placeholder="Example: Spring Boot, React, AI" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-divider">Additional Details</div>
+
+                <!-- 6. About Me -->
+                <div class="form-group">
+                    <label class="form-label" for="aboutMe">About Me</label>
+                    <textarea id="aboutMe" class="form-input textarea-input" rows="4" placeholder="Tell other students about yourself, your goals, and your learning style..." required></textarea>
+                </div>
+
+                <!-- 7. Availability -->
+                <div class="form-group">
+                    <label class="form-label" for="availability">Preferred Availability</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-clock input-icon"></i>
+                        <select id="availability" class="form-input has-icon" required>
+                            <option value="" disabled selected>Select best time for sessions</option>
+                            <option value="morning">Morning (8 AM - 12 PM)</option>
+                            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                            <option value="evening">Evening (4 PM - 8 PM)</option>
+                            <option value="weekend">Weekends Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 8. Save Profile Button -->
+                <div class="form-actions">
+                    <button type="submit" class="profile-submit-btn">
+                        Save Profile <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Specific Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check global theme preference
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Handle Photo Upload Preview
+            const photoInput = document.getElementById('profilePhoto');
+            const photoPreview = document.getElementById('photoPreview');
+
+            if (photoInput && photoPreview) {
+                photoInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            photoPreview.innerHTML = `<img src="${event.target.result}" alt="Profile Preview">`;
+                            photoPreview.style.border = '2px solid var(--primary-color)';
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Handle Form Submission & Redirect
+            const profileForm = document.getElementById('profileSetupForm');
+            
+            if (profileForm) {
+                profileForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = document.querySelector('.profile-submit-btn');
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+                    submitBtn.style.opacity = '0.8';
+                    submitBtn.style.pointerEvents = 'none';
+
+                    // Simulate saving process, then redirect
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 800);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
