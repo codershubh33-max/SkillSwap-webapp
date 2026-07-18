@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap | Exchange Your Skills</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Responsive Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-arrows-rotate"></i> SkillSwap
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                
+                <!-- New Theme Toggle Button -->
+                <li>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+                
+                <li><a href="#login" class="nav-link btn-login">Login</a></li>
+                <li><a href="#register" class="nav-link btn-register">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+   
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-container">
+            
+            <!-- Left Side: Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    🚀 Learn • Teach • Grow
+                </div>
+                <h1 class="hero-title">
+                    Exchange Skills,<br>
+                    <span class="text-gradient">Build Your Future.</span>
+                </h1>
+                <p class="hero-description">
+                    SkillSwap connects students who want to teach and learn from each other. Share knowledge, discover new skills, and grow together.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn-primary">Get Started</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Right Side: HTML/CSS Illustration -->
+            <div class="hero-illustration">
+                
+                <!-- Floating Emoji Icons -->
+                <div class="float-icon icon-1">💻</div>
+                <div class="float-icon icon-2">🎨</div>
+                <div class="float-icon icon-3">📚</div>
+                <div class="float-icon icon-4">⚡</div>
+
+                <!-- Profile Card 1 (Top Left) -->
+                <div class="glass-card card-java">
+                    <div class="card-icon java-bg">
+                        <i class="fa-brands fa-java"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Java</h3>
+                        <span class="status-badge teach">Teaching</span>
+                    </div>
+                </div>
+
+                <!-- Center Exchange Icon -->
+                <div class="exchange-circle">
+                    <i class="fa-solid fa-arrows-rotate-reverse exchange-icon"></i>
+                </div>
+
+                <!-- Profile Card 2 (Bottom Right) -->
+                <div class="glass-card card-uiux">
+                    <div class="card-icon uiux-bg">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>UI/UX</h3>
+                        <span class="status-badge learn">Learning</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            
+            <!-- Section Header -->
+            <div class="about-header">
+                <h2 class="section-title">Why SkillSwap?</h2>
+                <h3 class="section-subtitle">Connecting students through knowledge sharing.</h3>
+                <p class="about-text">
+                    SkillSwap is a platform where students teach the skills they know and learn the skills they need. Instead of expensive courses, students grow together by exchanging knowledge and helping each other.
+                </p>
+            </div>
+
+            <!-- Two-Column Layout -->
+            <div class="about-grid">
+                
+                <!-- Left Column: HTML/CSS Illustration -->
+                <div class="about-illustration">
+                    <!-- Background Soft Gradients -->
+                    <div class="about-shape shape-blue"></div>
+                    <div class="about-shape shape-purple"></div>
+
+                    <!-- Student 1 -->
+                    <div class="student-card student-1">
+                        <div class="avatar avatar-teach">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="skill-bubble">Teaching React</div>
+                    </div>
+                    
+                    <!-- Exchange Animation Path -->
+                    <div class="exchange-path">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+
+                    <!-- Student 2 -->
+                    <div class="student-card student-2">
+                        <div class="avatar avatar-learn">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="skill-bubble">Learning Design</div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Feature Cards -->
+                <div class="about-features">
+                    
+                    <!-- Card 1 -->
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <h4>Learn New Skills</h4>
+                        <p>Master new technologies and subjects guided by passionate peers.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4>Teach What You Know</h4>
+                        <p>Solidify your knowledge by mentoring other students on the platform.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-handshake"></i></div>
+                        <h4>Connect with Students</h4>
+                        <p>Build a strong network with like-minded learners worldwide.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h4>Grow Together</h4>
+                        <p>Collaborate, build projects, and prepare for your future careers.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            
+            <!-- Section Header -->
+            <div class="section-header reveal-up">
+                <h2 class="section-title">Amazing Features</h2>
+                <h3 class="section-subtitle">Everything you need to learn, teach, and connect with other students.</h3>
+            </div>
+
+            <!-- PART 1: Statistics Row -->
+            <div class="stats-grid reveal-up" id="stats-container">
+                
+                <!-- Stat Card 1 -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-emoji">👨‍🎓</div>
+                    <div class="stat-number-wrapper">
+                        <span class="counter" data-target="500">0</span><span class="plus-sign">+</span>
+                    </div>
+                    <p class="stat-label">Active Students</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-emoji">📚</div>
+                    <div class="stat-number-wrapper">
+                        <span class="counter" data-target="120">0</span><span class="plus-sign">+</span>
+                    </div>
+                    <p class="stat-label">Skills Available</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-emoji">🤝</div>
+                    <div class="stat-number-wrapper">
+                        <span class="counter" data-target="350">0</span><span class="plus-sign">+</span>
+                    </div>
+                    <p class="stat-label">Skill Exchanges</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-emoji">🏫</div>
+                    <div class="stat-number-wrapper">
+                        <span class="counter" data-target="15">0</span><span class="plus-sign">+</span>
+                    </div>
+                    <p class="stat-label">Partner Colleges</p>
+                </div>
+
+            </div>
+
+            <!-- PART 2: Feature Grid -->
+            <div class="features-grid">
+                
+                <!-- Feature Box 1 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.1s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="feature-title">Smart Matching</h4>
+                    <p class="feature-desc">Find students based on your learning goals.</p>
+                </div>
+
+                <!-- Feature Box 2 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.2s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <h4 class="feature-title">Easy Scheduling</h4>
+                    <p class="feature-desc">Plan learning sessions easily.</p>
+                </div>
+
+                <!-- Feature Box 3 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.3s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4 class="feature-title">Learn Faster</h4>
+                    <p class="feature-desc">Gain practical knowledge from peers.</p>
+                </div>
+
+                <!-- Feature Box 4 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.4s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h4 class="feature-title">Community Driven</h4>
+                    <p class="feature-desc">Connect with like-minded students.</p>
+                </div>
+
+                <!-- Feature Box 5 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.5s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="feature-title">Safe Platform</h4>
+                    <p class="feature-desc">Secure profiles and trusted connections.</p>
+                </div>
+
+                <!-- Feature Box 6 -->
+                <div class="feature-box glass-panel reveal-up" style="transition-delay: 0.6s;">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h4 class="feature-title">Career Growth</h4>
+                    <p class="feature-desc">Build skills that help in internships and placements.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+        <div class="container">
+            
+            <!-- Section Header -->
+            <div class="section-header reveal-up">
+                <h2 class="section-title">How It Works</h2>
+                <h3 class="section-subtitle">Start your learning journey in just three simple steps.</h3>
+            </div>
+
+            <!-- Steps Timeline -->
+            <div class="steps-timeline reveal-up">
+                
+                <!-- Step 1 -->
+                <div class="step-card glass-panel">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">👤</div>
+                    <h4 class="step-title">Create Your Profile</h4>
+                    <p class="step-desc">Build your profile by adding the skills you can teach and the skills you want to learn.</p>
+                </div>
+
+                <!-- Connecting Arrow -->
+                <div class="step-arrow">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card glass-panel">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🔍</div>
+                    <h4 class="step-title">Find Your Match</h4>
+                    <p class="step-desc">Browse students with matching learning interests and connect with them.</p>
+                </div>
+
+                <!-- Connecting Arrow -->
+                <div class="step-arrow">
+                    <i class="fa-solid fa-arrow-right-long"></i>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card glass-panel">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🤝</div>
+                    <h4 class="step-title">Learn Together</h4>
+                    <p class="step-desc">Exchange knowledge through collaborative learning sessions and grow together.</p>
+                </div>
+
+            </div>
+
+            <!-- Call To Action Card -->
+            <div class="cta-card glass-panel reveal-up">
+                <div class="cta-content">
+                    <h2>Ready to Start Your Skill Journey?</h2>
+                    <p>Join SkillSwap today and begin learning from students like you.</p>
+                    <a href="#register" class="btn-primary">Get Started</a>
+                </div>
+                <!-- Decorative background elements for CTA -->
+                <div class="cta-shape shape-left"></div>
+                <div class="cta-shape shape-right"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <footer id="footer" class="footer-section">
+        <p>Footer Coming Soon</p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
